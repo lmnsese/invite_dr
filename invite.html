@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Я УСТАЛ ЭТО ПИСАТЬ, НО МЫ ДЕЛАЕМ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  
+  <!-- НАЗВАНИЕ ПОТОМ ПРИДУМАЮ, ПОКА ТАК -->
+  <title>типа др но вообще секта</title>
+
+  <!-- ШРИФТЫ КАКИЕ-ТО МОДНЫЕ, Я В ЭТОМ НЕ РАЗБИРАЮСЬ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Uncial+Antiqua&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 
+      =========================================================
+      ДИЗАЙНЕР СКАЗАЛ "ТЁМНЫЙ, КАК МОЯ ДУША" 
+      Я ПРОСТО СДЕЛАЛ, ЧТО ПОПРОСИЛИ
+      А ПОТОМ ОКАЗАЛОСЬ, ЧТО ЭТО ДЛЯ ДНЯ РОЖДЕНИЯ?!
+      НУ ОК, ГОТИЧЕСКИЙ ДР - ЭТО МЕЙНСТРИМ, НАВЕРНОЕ
+      =========================================================
+    */
+
+    /* СБРОС, ПОТОМУ ЧТО БЕЗ ЭТОГО ВСЁ ЛОМАЕТСЯ (КАК И МОЯ ПСИХИКА) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ТУТ ДОЛЖЕН БЫТЬ КАКОЙ-ТО ЦВЕТ, Я ВЫБРАЛ ЧЁРНЫЙ */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 
+      =========================================================
+      ШУМ. Я ХОТЕЛ СДЕЛАТЬ КАК В СТАРЫХ ФИЛЬМАХ 
+      ПОЛУЧИЛОСЬ КАК В СТАРЫХ ФИЛЬМАХ 
+      =========================================================
+    */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== ХЕРО, ТО ЕСТЬ ГЛАВНЫЙ БЛОК ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #0a0a0a;
+      user-select: none;
+    }
+
+    .hero__slider {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero__slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      z-index: 1;
+    }
+
+    .hero__slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .hero__slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: saturate(0.4) contrast(1.1) brightness(0.5);
+    }
+
+    .hero__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      background: 
+        linear-gradient(180deg, 
+          rgba(10, 10, 10, 0.2) 0%,
+          rgba(10, 10, 10, 0.6) 30%,
+          rgba(10, 10, 10, 0.9) 70%,
+          rgba(10, 10, 10, 0.98) 100%
+        );
+      pointer-events: none;
+    }
+
+    .hero__vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+      pointer-events: none;
+    }
+
+    .hero__content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 24px;
+    }
+
+    .hero__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .hero__name {
+      font-family: 'Uncial Antiqua', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: #ffffff;
+      opacity: 0.9;
+      letter-spacing: 2px;
+      text-shadow: 0 0 40px rgba(204, 34, 51, 0.3);
+    }
+
+    .hero__date {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      font-style: italic;
+      color: #cc2233;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 8px 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(204, 34, 51, 0.3);
+      letter-spacing: 2px;
+      box-shadow: 0 0 60px rgba(204, 34, 51, 0.1);
+    }
+
+    .hero__bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .hero__tagline {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero__btn {
+      background: transparent;
+      border: 1px solid rgba(204, 34, 51, 0.4);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      padding: 16px 40px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(204, 34, 51, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .hero__btn:hover::before {
+      left: 100%;
+    }
+
+    .hero__btn:hover {
+      border-color: #cc2233;
+      background: rgba(204, 34, 51, 0.1);
+      transform: scale(1.02);
+    }
+
+    .hero__btn:active {
+      transform: scale(0.97);
+    }
+
+    .hero__btn.thanks {
+      border-color: #cc2233;
+      background: rgba(204, 34, 51, 0.2);
+      color: #ffffff;
+    }
+
+    .hero__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 11;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .hero__nav:hover {
+      background: rgba(204, 34, 51, 0.2);
+      border-color: rgba(204, 34, 51, 0.3);
+    }
+
+    .hero__nav--prev {
+      left: 16px;
+    }
+
+    .hero__nav--next {
+      right: 16px;
+    }
+
+    .hero__indicators {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 11;
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .hero__dot.active {
+      background: #cc2233;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ========== БЕНТО ========== */
+    .bento {
+      padding: 60px 20px 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .bento__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bento__item {
+      background: rgba(10, 10, 10, 0.7);
+      padding: 24px 20px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(204, 34, 51, 0.1);
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      opacity: 0;
+      transform: translateY(30px) rotate(0deg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento__item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(204, 34, 51, 0.2), transparent);
+    }
+
+    .bento__item.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .bento__item:hover {
+      background: rgba(20, 20, 20, 0.8);
+      border-color: rgba(204, 34, 51, 0.2);
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .bento__item--full {
+      grid-column: 1 / -1;
+    }
+
+    .bento__item--large {
+      grid-column: 1 / -1;
+    }
+
+    .bento__item--rotated-left {
+      transform: rotate(-1.5deg) translateY(30px);
+    }
+
+    .bento__item--rotated-left.visible {
+      transform: rotate(-1.5deg) translateY(0);
+    }
+
+    .bento__item--rotated-right {
+      transform: rotate(1.5deg) translateY(30px);
+    }
+
+    .bento__item--rotated-right.visible {
+      transform: rotate(1.5deg) translateY(0);
+    }
+
+    .bento__item--shift-up {
+      margin-top: -20px;
+    }
+
+    .bento__item--shift-down {
+      margin-bottom: -20px;
+    }
+
+    @media (min-width: 768px) {
+      .bento__item--large {
+        grid-column: span 2;
+      }
+
+      .bento__item--full {
+        grid-column: 1 / -1;
+      }
+
+      .bento__item--rotated-left {
+        transform: rotate(-2.5deg) translateY(40px);
+      }
+
+      .bento__item--rotated-left.visible {
+        transform: rotate(-2.5deg) translateY(0);
+      }
+
+      .bento__item--rotated-right {
+        transform: rotate(2.5deg) translateY(40px);
+      }
+
+      .bento__item--rotated-right.visible {
+        transform: rotate(2.5deg) translateY(0);
+      }
+    }
+
+    .bento__label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(204, 34, 51, 0.5);
+      margin-bottom: 16px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .bento__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .bento__title--blood {
+      color: #cc2233;
+      text-shadow: 0 0 60px rgba(204, 34, 51, 0.2);
+    }
+
+    .bento__title--gold {
+      color: #c9a84c;
+      text-shadow: 0 0 60px rgba(201, 168, 76, 0.15);
+    }
+
+    .bento__text {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      letter-spacing: 0.3px;
+    }
+
+    /* ========== ДРЕСС-КОД (КЛИКАБЕЛЬНЫЙ) ========== */
+    .dresscode {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .dresscode__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 10px 18px;
+      border: 1px solid rgba(204, 34, 51, 0.15);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .dresscode__item:hover {
+      border-color: rgba(204, 34, 51, 0.4);
+      background: rgba(204, 34, 51, 0.1);
+      transform: scale(1.05);
+    }
+
+    .dresscode__item:active {
+      transform: scale(0.95);
+    }
+
+    .dresscode__icon {
+      font-size: 18px;
+      opacity: 0.7;
+    }
+
+    .dresscode__label {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+    }
+
+    /* ========== ПЛЕЙЛИСТ (КЛИКАБЕЛЬНЫЙ) ========== */
+    .playlist {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .playlist__link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .playlist__tag {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(204, 34, 51, 0.1);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .playlist__tag:hover {
+      border-color: rgba(204, 34, 51, 0.3);
+      color: #ffffff;
+      background: rgba(204, 34, 51, 0.05);
+      transform: scale(1.05);
+    }
+
+    .playlist__tag:active {
+      transform: scale(0.95);
+    }
+
+    /* ========== ПОЭЗИЯ ========== */
+    .poetry {
+      padding: 10px 0;
+    }
+
+    .poem-line {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 2.2;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 4px;
+      opacity: 0;
+      transform: translateY(20px) rotate(-1deg);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .poem-line.visible {
+      opacity: 0.8;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    .poem-line:nth-child(1) {
+      text-align: left;
+      padding-left: 10px;
+      border-left: 2px solid rgba(204, 34, 51, 0.2);
+    }
+
+    .poem-line:nth-child(2) {
+      text-align: right;
+      padding-right: 20px;
+      border-right: 2px solid rgba(204, 34, 51, 0.15);
+    }
+
+    .poem-line:nth-child(3) {
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .poem-line:nth-child(4) {
+      text-align: center;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 22px;
+      letter-spacing: 2px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(204, 34, 51, 0.2);
+      border-bottom: 1px solid rgba(204, 34, 51, 0.2);
+    }
+
+    /* ========== АДАПТИВ ========== */
+    @media (max-width: 480px) {
+      .hero__name {
+        font-size: 22px;
+      }
+
+      .hero__date {
+        font-size: 16px;
+        padding: 6px 16px;
+      }
+
+      .hero__content {
+        padding: 30px 16px;
+      }
+
+      .hero__nav {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+
+      .hero__nav--prev {
+        left: 8px;
+      }
+
+      .hero__nav--next {
+        right: 8px;
+      }
+
+      .hero__indicators {
+        bottom: 80px;
+      }
+
+      .bento {
+        padding: 40px 16px 60px;
+      }
+
+      .bento__grid {
+        gap: 12px;
+      }
+
+      .bento__item {
+        padding: 20px 16px;
+      }
+
+      .bento__title {
+        font-size: 22px;
+      }
+
+      .bento__item--rotated-left,
+      .bento__item--rotated-right {
+        transform: rotate(0deg) translateY(30px);
+      }
+
+      .bento__item--rotated-left.visible,
+      .bento__item--rotated-right.visible {
+        transform: rotate(0deg) translateY(0);
+      }
+
+      .poem-line {
+        font-size: 15px;
+      }
+
+      .poem-line:nth-child(4) {
+        font-size: 18px;
+      }
+
+      .dresscode {
+        gap: 8px;
+      }
+
+      .dresscode__item {
+        padding: 8px 14px;
+        font-size: 11px;
+      }
+
+      .playlist__tag {
+        font-size: 10px;
+        padding: 4px 12px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero__content {
+        padding: 60px 60px;
+      }
+
+      .hero__name {
+        font-size: 36px;
+      }
+
+      .hero__date {
+        font-size: 24px;
+      }
+
+      .hero__nav--prev {
+        left: 30px;
+      }
+
+      .hero__nav--next {
+        right: 30px;
+      }
+
+      .bento {
+        padding: 80px 40px 100px;
+      }
+
+      .bento__grid {
+        gap: 20px;
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .bento__item {
+        padding: 32px 28px;
+      }
+
+      .bento__item--large {
+        grid-column: span 2;
+      }
+
+      .bento__title {
+        font-size: 34px;
+      }
+
+      .poem-line {
+        font-size: 20px;
+      }
+
+      .poem-line:nth-child(4) {
+        font-size: 26px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .bento__grid {
+        gap: 24px;
+      }
+
+      .bento__item {
+        padding: 40px 36px;
+      }
+
+      .bento__title {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <!-- ========== ХЕРО (ГАЛЕРЕЯ) ========== -->
+    <section class="hero" id="hero">
+      <div class="hero__slider" id="slider">
+        <!-- 
+          =========================================================
+          СЛАЙД 1 - ВАШЕ ЛУЧШЕЕ ФОТО
+          =========================================================
+        -->
+        <div class="hero__slide active" data-index="0">
+          <!-- ВСТАВЬТЕ ССЫЛКУ НА ВАШЕ ФОТО (photo1.png) -->
+          <img src="photo1.png" alt="Фото 1" />
+        </div>
+
+        <div class="hero__slide" data-index="1">
+          <img src="photo2.png" alt="Фото 2" />
+        </div>
+
+        <div class="hero__slide" data-index="2">
+          <img src="photo3.png" alt="Фото 3" />
+        </div>
+
+        <div class="hero__slide" data-index="3">
+          <img src="photo4.png" alt="Фото 4" />
+        </div>
+      </div>
+
+      <div class="hero__overlay"></div>
+      <div class="hero__vignette"></div>
+
+      <div class="hero__content">
+        <div class="hero__top">
+          <!-- ТУТ ВАШЕ ИМЯ -->
+          <div class="hero__name">гробеллов максим факулович</div>
+          <div class="hero__date">03.0008</div>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="hero__tagline">ты приглашён</div>
+          <button class="hero__btn" id="confirmBtn">подтвердить</button>
+        </div>
+      </div>
+
+      <button class="hero__nav hero__nav--prev" id="prevSlide">←</button>
+      <button class="hero__nav hero__nav--next" id="nextSlide">→</button>
+
+      <div class="hero__indicators" id="indicators"></div>
+    </section>
+
+    <!-- ========== БЕНТО (КАРТОЧКИ) ========== -->
+    <section class="bento">
+      <div class="bento__grid">
+
+        <!-- КАРТОЧКА 1: ДАТА -->
+        <div class="bento__item bento__item--large bento__item--rotated-left">
+          <div class="bento__label">когда</div>
+          <div class="bento__title">III. VIII</div>
+          <div class="bento__text">понедельник, 16:30-21:00</div>
+        </div>
+
+        <!-- КАРТОЧКА 2: МЕСТО -->
+        <div class="bento__item bento__item--rotated-right">
+          <div class="bento__label">где:</div>
+          <div class="bento__title" style="font-size: 22px;">бийская 20</div>
+          <div class="bento__text">или не только..</div>
+        </div>
+
+        <!-- 
+          =========================================================
+          КАРТОЧКА 3: ДРЕСС-КОД (КЛИКАБЕЛЬНЫЙ)
+          =========================================================
+        -->
+        <div class="bento__item bento__item--rotated-left" style="margin-top: -10px;">
+          <div class="bento__label">dress code</div>
+          <div class="dresscode">
+            
+            <!-- 🖤 BLACK TIE -->
+            <a href="https://www.pinterest.com/search/pins/?q=black%20tie%20dress%20code" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="dresscode__item">
+              <span class="dresscode__icon">🖤</span>
+              <span class="dresscode__label">Black tie</span>
+            </a>
+
+            <!-- 🥀 GOTHIC -->
+            <a href="https://www.pinterest.com/search/pins/?q=gothic%20style" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="dresscode__item">
+              <span class="dresscode__icon">🥀</span>
+              <span class="dresscode__label">Gothic</span>
+            </a>
+
+            <!-- 🗡️ DARK ROMANTIC -->
+            <a href="https://www.pinterest.com/search/pins/?q=dark%20romantic%20fashion" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="dresscode__item">
+              <span class="dresscode__icon">🗡️</span>
+              <span class="dresscode__label">Dark romantic</span>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- КАРТОЧКА 4: ПОЭЗИЯ -->
+        <div class="bento__item bento__item--full bento__item--rotated-right" style="margin-top: 10px;">
+          <div class="bento__label">екклесиаста 3:11</div>
+          <div class="poetry">
+            <!-- ВСТАВЬТЕ ВАШ СТИХ (4 СТРОКИ) -->
+            <p class="poem-line" data-delay="0">всё прекрасное он создал в своё время,</p>
+            <p class="poem-line" data-delay="0.4">и вложил в сердца их вечность,</p>
+            <p class="poem-line" data-delay="0.8">но так, что человек не может постигнуть дел Божиих</p>
+            <p class="poem-line" data-delay="1.2"><strong>от начала до конца.</strong></p>
+          </div>
+        </div>
+
+        <!-- 
+          =========================================================
+          КАРТОЧКА 5: МУЗЫКА (КЛИКАБЕЛЬНАЯ)
+          =========================================================
+        -->
+        <div class="bento__item bento__item--large bento__item--rotated-left">
+          <div class="bento__label">муззз</div>
+          <div class="bento__title" style="font-size: 20px;">что играть будет</div>
+          <div class="playlist">
+            <!-- ССЫЛКА НА ЯНДЕКС МУЗЫКУ (ЗАМЕНИТЕ НА СВОЮ) -->
+            <a href="https://music.yandex.ru/playlists/43a9feae-3fc0-7731-85cd-aace0157ec2e" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="playlist__link">
+              <span class="playlist__tag">🎧весь плейлист</span>
+            </a>
+            
+            <!-- ОСТАЛЬНЫЕ ТЕГИ (МОЖНО ТОЖЕ СДЕЛАТЬ ССЫЛКАМИ) -->
+            <span class="playlist__tag">avant-pop</span>
+            <span class="playlist__tag">post-punk</span>
+            <span class="playlist__tag">jazz/neoclassical</span>
+            <span class="playlist__tag">electronics</span>
+            <span class="playlist__tag">goth-metal</span>
+          </div>
+        </div>
+
+        <!-- КАРТОЧКА 6: RSVP -->
+        <div class="bento__item bento__item--rotated-right">
+          <div class="bento__label">rsvp</div>
+          <div class="bento__title" style="font-size: 18px; color: #cc2233;">+7 913 082-54-95</div>
+          <div class="bento__text">до 1 августа</div>
+        </div>
+
+        <!-- КАРТОЧКА 7: ПОДАРКИ -->
+        <div class="bento__item bento__item--rotated-left" style="margin-top: -15px;">
+          <div class="bento__label">пожелания</div>
+          <div class="bento__text" style="font-style: italic;">ваше присутствие — <span style="color: #cc2233; font-weight: 700;">лучший</span> подарок, но потом вышлют</div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ---------- 1. ГАЛЕРЕЯ ----------
+    const slides = document.querySelectorAll('.hero__slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let isTransitioning = false;
+
+    // Индикаторы
+    const indicatorsContainer = document.getElementById('indicators');
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = `hero__dot ${index === 0 ? 'active' : ''}`;
+      dot.dataset.index = index;
+      dot.addEventListener('click', () => goToSlide(index));
+      indicatorsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.hero__dot');
+
+    function goToSlide(index) {
+      if (isTransitioning || index === currentSlide) return;
+      isTransitioning = true;
+
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+
+      currentSlide = index;
+
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 1200);
+    }
+
+    function nextSlide() {
+      const next = (currentSlide + 1) % totalSlides;
+      goToSlide(next);
+    }
+
+    function prevSlide() {
+      const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+      goToSlide(prev);
+    }
+
+    document.getElementById('nextSlide').addEventListener('click', nextSlide);
+    document.getElementById('prevSlide').addEventListener('click', prevSlide);
+
+    // Свайп
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    const hero = document.getElementById('hero');
+
+    hero.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    hero.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    });
+
+    // Клавиши
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // Автоплей
+    let autoplayInterval = setInterval(nextSlide, 6000);
+
+    hero.addEventListener('click', () => {
+      clearInterval(autoplayInterval);
+      autoplayInterval = setInterval(nextSlide, 6000);
+    });
+
+    // ---------- 2. INTERSECTION OBSERVER ----------
+    const animatedElements = document.querySelectorAll('.bento__item, .poem-line');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+
+          if (el.classList.contains('poem-line')) {
+            const delay = parseFloat(el.dataset.delay) || 0;
+            setTimeout(() => {
+              el.classList.add('visible');
+            }, delay * 1000);
+          } else {
+            const delay = Math.random() * 0.3;
+            setTimeout(() => {
+              el.classList.add('visible');
+            }, delay * 1000);
+          }
+
+          observer.unobserve(el);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    animatedElements.forEach(el => observer.observe(el));
+
+    // ---------- 3. КНОПКА ----------
+    const confirmBtn = document.getElementById('confirmBtn');
+
+    confirmBtn.addEventListener('click', function() {
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+
+      if (!this.classList.contains('thanks')) {
+        this.textContent = '✓ Принято';
+        this.classList.add('thanks');
+      }
+    });
+
+    // ---------- 4. ПАРАЛЛАКС ----------
+    document.addEventListener('scroll', function() {
+      const items = document.querySelectorAll('.bento__item');
+      const scrollY = window.scrollY;
+
+      items.forEach((item, index) => {
+        const speed = 0.02 + (index % 3) * 0.01;
+        const rect = item.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const windowCenter = window.innerHeight / 2;
+        const offset = (center - windowCenter) * speed;
+
+        if (item.classList.contains('visible')) {
+          item.style.transform = `translateY(${offset * 0.5}px)`;
+        }
+      });
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
